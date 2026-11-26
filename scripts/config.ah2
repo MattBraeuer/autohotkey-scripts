@@ -31,6 +31,7 @@ APP_DESKTOP_MAP := Map(
     "msedge.exe|Kagi Assistant", [2, "Kagi Assistant"],               ; Kagi Assistant -> Work Desktop
     "msedge.exe|JIRA", [3, "JIRA"],                                   ; JIRA -> Admin Desktop
     "msedge.exe|Rocketlane", [3, "Rocketlane"],                       ; Rocketlane -> Admin Desktop
+    "msedge.exe|Reclaim", [3, "Reclaim"],                             ; Reclaim -> Admin Desktop
     "slack.exe|Slack", [4, "Slack"],                                  ; Slack -> Social Desktop
     "Motion - Projects, Tasks, and Calendar.exe|Motion", [3, "Motion"], ; Motion -> Admin Desktop
     "Mailbird.exe|Mailbird", [3, "Mailbird"],                         ; Mailbird -> Admin Desktop
@@ -49,7 +50,8 @@ DEFAULT_PWA_PARAMS := Map(
     "Google Calendar",                  { profile: "Default",   appId: "kjbdgfilnfhdoflbpgamdcdgpehopbep" },
     "Google Meet",                      { profile: "Default",   appId: "kjgfgldnnfoeklkmfkjfagphfepbbdan" },
     "Kagi Assistant",                   { profile: "Profile 1", appId: "oafeghdgfnbkcilmbhphalhjimlhkcdc" },
-    "JIRA",                             { profile: "Default",   appId: "ejpflhkiicffhpomkffalllpffbaggio" }
+    "JIRA",                             { profile: "Default",   appId: "ejpflhkiicffhpomkffalllpffbaggio" },
+    "Reclaim",                          { profile: "Default",   appId: "chjbbpdidamagiofpdhenaghgkllbfml" }
 )
 
 ; Per-machine overrides, keyed by A_ComputerName. Add an entry whenever a PWA's actual

@@ -48,6 +48,9 @@ SetTitleMatchMode(2) ; Set title match mode to allow partial matches
     buildPwaLaunchCommand(MSEDGE_PROXY_PATH, "JIRA", "https://faircg.atlassian.net/jira", "JIRA"),
     true
 )
+^!x:: switchToWindow("Reclaim", "msedge.exe",
+    buildPwaLaunchCommand(MSEDGE_PROXY_PATH, "Reclaim", "https://app.reclaim.ai/", "Reclaim"),
+    true)
 ^!b:: switchToWindow("Mailbird", "Mailbird.exe", '"C:\Program Files\Mailbird\Mailbird.exe"', true)
 ^!a:: switchToWindow("Claude", "Claude.exe", WINDOWS_APP_LAUNCHER "Claude_pzs8sxrjxfjjc!Claude", false)
 ^!o:: switchToWindow("Obsidian", "Obsidian.exe", LOCAL_PROGRAMS_PATH "Obsidian\Obsidian.exe", true)
