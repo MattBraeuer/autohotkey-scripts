@@ -36,7 +36,7 @@ Primary parameters:
 
 - `shortcutKey`: single alphanumeric key used in `^!<key>`
 - `windowName`: title substring used for matching windows
-- `fullscreen`: `true` or `false` for the `maximiseWindow` argument
+- `fullscreen`: `true` or `false` for the `maximiseWindow` argument (applies **only on launch**; switching to an existing window never force-maximises)
 
 Additional required decision inputs:
 
@@ -115,7 +115,7 @@ Derive URL using a deterministic fallback sequence:
 2. Derive normalized values
     - Compute `exeName` using derivation rules.
     - Set `titleSubstring = windowName`.
-    - Set `maximiseWindow = fullscreen`.
+    - Set `maximiseWindow = fullscreen` (launch-only; existing windows keep their size).
     - Build `launchCommand` by launcher type.
 
 3. Update `scripts/default.ah2`

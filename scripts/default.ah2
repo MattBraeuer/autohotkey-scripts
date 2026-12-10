@@ -150,8 +150,9 @@ switchToWindowDesktop(hwnd) {
     return true
 }
 
-; Function to cycle through windows matching criteria
-cycleMatchingWindows(winCriteria, maximiseWindow := false) {
+; Function to cycle through windows matching criteria.
+; Does not change window size — existing windows keep their current state.
+cycleMatchingWindows(winCriteria) {
     ; Static variable to track window cycling state
     static windowCycleState := Map()
 
@@ -167,7 +168,7 @@ cycleMatchingWindows(winCriteria, maximiseWindow := false) {
         if (!switchToWindowDesktop(targetWindow)) {
             return false ; Desktop switch failed
         }
-        return activateWindow(targetWindow, maximiseWindow)
+        return activateWindow(targetWindow)
     }
 
     ; Multiple windows - cycle through them
@@ -201,7 +202,7 @@ cycleMatchingWindows(winCriteria, maximiseWindow := false) {
     if (!switchToWindowDesktop(targetWindow)) {
         return false ; Desktop switch failed
     }
-    return activateWindow(targetWindow, maximiseWindow)
+    return activateWindow(targetWindow)
 }
 
 ; Function to minimize the active window with error handling
@@ -271,8 +272,8 @@ launchApplication(launchCommand, winCriteria, maximiseWindow := false, exeName :
     }
 }
 
-; Function to activate a window and optionally maximize it
-activateWindow(hwnd, maximiseWindow := false) {
+; Function to activate a window without changing its size/state
+activateWindow(hwnd) {
     ; Verify the window still exists before attempting to activate
     if (!WinExist("ahk_id " . hwnd)) {
         return false
@@ -293,10 +294,6 @@ activateWindow(hwnd, maximiseWindow := false) {
             return false
         }
 
-        if (maximiseWindow) {
-            WinMaximize("ahk_id " . hwnd)
-        }
-
     } catch Error as e {
         showToast(e.Message, 2000, 300) ; Show error message for 2 seconds
         return false
@@ -304,12 +301,13 @@ activateWindow(hwnd, maximiseWindow := false) {
     return true
 }
 
-; Function to switch to a window or launch an application if not found
+; Function to switch to a window or launch an application if not found.
+; maximiseWindow applies only on launch — existing windows keep their current state.
 switchToWindow(winTitleSubstring, exeName, launchCommand, maximiseWindow := false) {
     winCriteria := winTitleSubstring " ahk_exe " exeName
 
-    ; Try to cycle through matching windows first
-    if (cycleMatchingWindows(winCriteria, maximiseWindow)) {
+    ; Try to cycle through matching windows first (never force maximise)
+    if (cycleMatchingWindows(winCriteria)) {
         return
     }
 

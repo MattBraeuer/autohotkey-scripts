@@ -25,8 +25,8 @@ There is no build, lint, or automated test command — these are AutoHotkey v2 h
 
 App-switch hotkeys call `switchToWindow(winTitleSubstring, exeName, launchCommand, maximiseWindow?)`, which:
 1. Builds `winCriteria := winTitleSubstring " ahk_exe " exeName`
-2. Tries `cycleMatchingWindows()` — if any matching windows exist (across all virtual desktops, via `DetectHiddenWindows`), switches to that window's desktop and activates it, cycling through duplicates on repeated presses within a 5s window
-3. If no window is found, calls `launchApplication()`, which looks up `exeName|winTitleSubstring` in `APP_DESKTOP_MAP` to pre-switch to the app's target desktop before running `launchCommand`
+2. Tries `cycleMatchingWindows()` — if any matching windows exist (across all virtual desktops, via `DetectHiddenWindows`), switches to that window's desktop and activates it **without changing size/state**, cycling through duplicates on repeated presses within a 5s window
+3. If no window is found, calls `launchApplication()`, which looks up `exeName|winTitleSubstring` in `APP_DESKTOP_MAP` to pre-switch to the app's target desktop before running `launchCommand`. The optional 4th arg `maximiseWindow` applies **only on launch** (not when switching to an existing window).
 
 Virtual desktop switching hotkeys (`Ctrl+Win+Numpad0-4` / `Ctrl+Win+0-4`, with Razer alternates on `Ctrl+RightAlt+Numpad0-4`) call `VD.goToDesktopNum()` directly. Window-move hotkeys (`Win+Numpad0-4`) call `VD.MoveWindowToDesktopNum("A", n)`.
 
